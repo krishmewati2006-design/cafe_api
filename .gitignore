@@ -4,3 +4,4 @@ alembic/versions/__pycache__/
 routers/__pycache__/
 venv/
 .env
+.pytest_cache/

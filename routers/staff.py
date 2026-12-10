@@ -10,7 +10,7 @@ router = APIRouter()
 
 @router.post("/register")
 async def register(user:StaffCreate, db = Depends(get_db)):
-    add_staff = StaffModel(role=user.role, username=user.username, password=hash_password(user.password))
+    add_staff = StaffModel(role="barista", username=user.username, password=hash_password(user.password))
     db.add(add_staff)
     db.commit()
     return {"Message": "Staff Member Created Successfully."}
