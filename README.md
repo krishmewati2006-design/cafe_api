@@ -109,5 +109,22 @@ This API uses Bearer Token authentication. To access protected routes:
 2. Include the token in the Authorization header of your requests:
    Authorization: Bearer <your_token>
 
+
+
+## Running Tests
+pytest runs tests on routes to ensure everything works the way it's supposed to. 
+
+# The command to install the test packages: 
+```bash
+pip install pytest httpx fakeredis
+```
+# How to run them: 
+```bash
+pytest -v
+```
+The tests cover user registration and login, rejected wrong-password logins, and role-based access control for manager-only reports.
+
+ Everything runs against an in-memory SQLite database and an in-memory fake Redis instance, so you do not need Postgres or Redis running and real data is never touched.
+
 ---
 *Created for cafe management efficiency.*
